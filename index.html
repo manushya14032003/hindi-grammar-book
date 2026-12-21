@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="hi-Latn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f5ef">
+  <meta name="description" content="Hindi vyakaran ki vyaapak, vigyapan-mukt book: Roman Hindi mein adhyaay, niyam aur examples.">
+  <title>ShabdSaathi — Hindi Vyakaran Book</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f7f5ef;
+      --white: #fffefa;
+      --ink: #202a29;
+      --muted: #78817b;
+      --line: #e9e7df;
+      --red: #8f3932;
+      --red-deep: #702b28;
+      --red-soft: #f6e8e5;
+      --orange: #e28a50;
+      --orange-soft: #fff1e5;
+      --yellow: #f1c96e;
+      --shadow: 0 16px 45px rgba(37, 49, 41, .07);
+      font-family: "Segoe UI", "Trebuchet MS", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    .app { display: grid; grid-template-columns: 248px minmax(0, 1fr); min-height: 100vh; max-width: 1600px; margin: auto; }
+
+    .sidebar {
+      display: flex; flex-direction: column; padding: 27px 19px 21px;
+      background: var(--white); border-right: 1px solid var(--line);
+    }
+    .brand { display: flex; align-items: center; gap: 11px; padding: 2px 8px 29px; }
+    .brand-mark { display: grid; place-items: center; width: 39px; height: 39px; border-radius: 13px; background: var(--red); color: #fff; font-family: Georgia, serif; font-size: 22px; font-weight: 700; }
+    .brand-name { font-family: Georgia, serif; font-size: 21px; font-weight: 700; letter-spacing: -.5px; }
+    .brand-name span { color: var(--orange); }
+    .nav-label { margin: 0 9px 10px; color: #9a9e97; font-size: 10px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; }
+    .nav-list { display: grid; gap: 5px; }
+    .nav-item { display: flex; align-items: center; gap: 12px; width: 100%; padding: 11px 12px; border: 0; border-radius: 10px; background: transparent; color: #66716a; text-align: left; font-size: 13px; font-weight: 600; transition: .18s ease; }
+    .nav-item:hover { background: #f6f6f1; color: var(--ink); }
+    .nav-item.active { background: var(--red-soft); color: var(--red); }
+    .nav-icon { display: grid; place-items: center; width: 21px; font-size: 17px; }
+    .side-spacer { flex: 1; min-height: 30px; }
+
+    .main { min-width: 0; padding: 0 47px 56px; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; height: 79px; border-bottom: 1px solid var(--line); }
+    .breadcrumb { color: var(--muted); font-size: 12px; }
+    .breadcrumb strong { color: var(--ink); font-weight: 650; }
+    .top-actions { display: flex; align-items: center; gap: 11px; }
+    .icon-button { display: grid; place-items: center; width: 37px; height: 37px; border: 1px solid var(--line); border-radius: 11px; background: var(--white); color: #67736a; font-size: 16px; }
+    .content { width: min(100%, 1030px); margin: 0 auto; }
+    .hero {
+      position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 205px; gap: 18px;
+      min-height: 206px; overflow: hidden; padding: 25px 28px; border-radius: 18px;
+      background: var(--red-deep); color: white; box-shadow: var(--shadow);
+    }
+    .hero:after { position: absolute; right: 145px; bottom: -137px; width: 310px; height: 310px; border: 1px solid rgba(255,255,255,.09); border-radius: 50%; content: ""; }
+    .hero:before { position: absolute; right: 85px; bottom: -165px; width: 380px; height: 380px; border: 1px solid rgba(255,255,255,.07); border-radius: 50%; content: ""; }
+    .hero-copy { position: relative; z-index: 1; align-self: center; }
+    .hero-kicker { margin-bottom: 8px; color: #f0c9c4; font-size: 10px; font-weight: 750; letter-spacing: 1.5px; text-transform: uppercase; }
+    .hero h2 { max-width: 500px; margin: 0; font-family: Georgia, serif; font-size: clamp(21px, 2.4vw, 28px); font-weight: 500; line-height: 1.28; }
+    .hero-copy p { margin: 8px 0 18px; color: #f2ddda; font-size: 12px; }
+    .primary-button { display: inline-flex; align-items: center; gap: 9px; padding: 10px 15px; border: 0; border-radius: 8px; background: var(--yellow); color: #402522; font-size: 12px; font-weight: 750; transition: transform .18s, background .18s; }
+    .primary-button:hover { transform: translateY(-1px); background: #f6d77e; }
+    .hero-art { position: relative; z-index: 1; display: grid; place-items: center; }
+    .book-illustration { position: relative; display: grid; place-items: center; width: 123px; height: 123px; border: 1px solid rgba(255,255,255,.17); border-radius: 50%; background: rgba(255,255,255,.07); }
+    .book { display: grid; place-items: center; width: 73px; height: 82px; transform: rotate(-7deg); border: 2px solid #ddc69b; border-radius: 5px 10px 10px 5px; background: #f6ead0; box-shadow: 7px 8px 0 rgba(0,0,0,.12); color: #71312d; font-family: Georgia, serif; font-size: 33px; font-weight: 700; }
+    .spark { position: absolute; color: var(--yellow); font-size: 17px; }
+    .spark.one { top: 5px; right: 5px; }.spark.two { bottom: 13px; left: 3px; font-size: 12px; }
+
+    .book-facts { display: flex; flex-wrap: wrap; gap: 10px; margin: 17px 0 28px; }
+    .book-facts span { padding: 8px 12px; border: 1px solid var(--line); border-radius: 30px; background: var(--white); color: #69736b; font-size: 11px; }
+
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 14px; margin-bottom: 13px; }
+    .section-heading h2 { margin: 0; font-family: Georgia, serif; font-size: 21px; font-weight: 500; letter-spacing: -.4px; }
+    .section-heading p { margin: 5px 0 0; color: var(--muted); font-size: 11px; }
+    .search { width: 180px; padding: 9px 11px; border: 1px solid var(--line); border-radius: 8px; outline: none; background: var(--white); color: var(--ink); font-size: 11px; }
+    .search:focus { border-color: #d3a6a0; box-shadow: 0 0 0 3px rgba(143,57,50,.09); }
+    .lesson-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .lesson-card { position: relative; min-height: 144px; padding: 15px; border: 1px solid var(--line); border-radius: 4px 13px 13px 4px; background: var(--white); text-align: left; transition: .18s ease; }
+    .lesson-card:hover { transform: translateY(-2px); border-color: #d5b3ae; box-shadow: 0 9px 22px rgba(37,49,41,.06); }
+    .lesson-card.selected { border-color: #a6534b; box-shadow: 0 0 0 2px rgba(143,57,50,.08); }
+    .lesson-card.hidden { display: none; }
+    .lesson-top { display: flex; justify-content: flex-end; margin-bottom: 14px; }
+    .lesson-number { color: #a2a69e; font-size: 10px; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; }
+    .lesson-card h3 { margin: 0 0 5px; font-family: Georgia, serif; font-size: 16px; font-weight: 600; }
+    .lesson-card p { margin: 0; color: var(--muted); font-size: 10px; line-height: 1.5; }
+    .lesson-detail { display: none; margin: 28px auto 0; padding: clamp(24px, 5vw, 56px); border: 1px solid #e8e1d3; border-radius: 3px; background: #fffefa; box-shadow: 0 12px 35px rgba(37,49,41,.05); animation: appear .24s ease; }
+    .lesson-detail.visible { display: block; }
+    @keyframes appear { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+    .reader-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 25px; color: #8a9189; font-size: 11px; }
+    .contents-link, .chapter-button { padding: 8px 11px; border: 1px solid #e5e2d9; border-radius: 7px; background: transparent; color: var(--red); font-size: 11px; font-weight: 650; }
+    .contents-link:hover, .chapter-button:hover:not(:disabled) { background: var(--red-soft); }
+    .chapter-button:disabled { color: #a5aaa3; cursor: default; }
+    .detail-header { padding-bottom: 22px; border-bottom: 1px solid var(--line); }
+    .detail-tag { margin-bottom: 9px; color: #b8764a; font-size: 10px; font-weight: 800; letter-spacing: 1.3px; text-transform: uppercase; }
+    .detail-header h2 { margin: 0; font-family: Georgia, serif; font-size: clamp(25px, 3vw, 34px); font-weight: 500; }
+    .detail-header p { margin: 8px 0 0; color: #848a81; font-size: 13px; }
+    .detail-body { max-width: 760px; margin: 0 auto; color: #4f5c53; font-family: Georgia, "Times New Roman", serif; font-size: 16px; line-height: 1.95; }
+    .detail-body > p { margin: 24px 0; }
+    .example-box { margin: 20px 0; padding: 17px 20px; border-left: 3px solid var(--orange); border-radius: 0 8px 8px 0; background: #faf6ef; }
+    .example-box strong { display: block; margin-bottom: 7px; color: #37473e; font-family: "Segoe UI", Arial, sans-serif; font-size: 12px; }
+    .example-box p { margin: 0; }
+    .chapter-navigation { display: flex; justify-content: space-between; gap: 12px; margin-top: 32px; padding-top: 18px; border-top: 1px solid var(--line); }
+    .empty-state { display: none; padding: 25px; color: var(--muted); text-align: center; font-size: 12px; }
+
+    @media (max-width: 950px) {
+      .app { grid-template-columns: 205px minmax(0, 1fr); }
+      .main { padding-right: 26px; padding-left: 26px; }
+      .lesson-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 680px) {
+      .app { display: block; padding-bottom: 65px; }
+      .sidebar { position: fixed; z-index: 10; right: 0; bottom: 0; left: 0; display: block; padding: 6px 9px max(7px, env(safe-area-inset-bottom)); border-top: 1px solid var(--line); border-right: 0; }
+      .brand, .nav-label, .side-spacer { display: none; }
+      .nav-list { display: grid; grid-template-columns: 1fr; gap: 3px; }
+      .nav-item { display: grid; justify-items: center; gap: 2px; padding: 7px 2px; border-radius: 9px; font-size: 9px; }
+      .nav-icon { font-size: 16px; }
+      .main { padding: 0 17px 32px; }
+      .topbar { height: 60px; }
+      .hero { grid-template-columns: minmax(0, 1fr) 90px; min-height: 177px; padding: 20px; }
+      .hero-art { transform: scale(.74); transform-origin: center; }
+      .hero h2 { font-size: 21px; }
+      .book-facts { gap: 6px; margin: 13px 0 21px; }
+      .book-facts span { padding: 7px 9px; font-size: 10px; }
+      .lesson-grid { gap: 9px; }
+      .lesson-card { min-height: 143px; padding: 12px; }
+      .search { width: 138px; }
+      .lesson-detail { padding: 22px 18px; }
+      .detail-body { font-size: 15px; }
+      .chapter-navigation { flex-direction: column; }
+    }
+    @media (max-width: 390px) {
+      .main { padding-right: 13px; padding-left: 13px; }
+      .hero { grid-template-columns: minmax(0, 1fr) 63px; padding: 17px 15px; }
+      .hero-art { transform: scale(.6); }
+      .section-heading h2 { font-size: 19px; }
+      .search { width: 120px; }
+      .lesson-card h3 { font-size: 15px; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *:before, *:after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" aria-label="Mukhya menu">
+      <div class="brand"><div class="brand-mark" aria-hidden="true">Aa</div><div class="brand-name">shabd<span>saathi</span></div></div>
+      <p class="nav-label">Vishay suchi</p>
+      <nav class="nav-list" aria-label="Book navigation">
+        <button class="nav-item active" id="contents-nav" type="button"><span class="nav-icon">☷</span>Vishay suchi</button>
+      </nav>
+      <div class="side-spacer"></div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="breadcrumb">Hindi Vyakaran <span aria-hidden="true"> / </span> <strong>Ek sandarbh book</strong></div>
+        <div class="top-actions"><button class="icon-button" id="focus-button" type="button" aria-label="Vishay suchi dhoondhein" title="Vishay suchi dhoondhein">⌕</button></div>
+      </header>
+
+      <div class="content">
+        <section class="hero" aria-label="Hindi vyakaran book">
+          <div class="hero-copy"><div class="hero-kicker">Ek vyaapak reference book</div><h2>Har niyam, ek saaf samjhaav aur example ke saath.</h2><p>Vishay suchi se adhyaay chuniye aur apni suvidha se padhte jaiye.</p><button class="primary-button" id="hero-button" type="button">Pehla adhyaay padhein <span aria-hidden="true">→</span></button></div>
+          <div class="hero-art" aria-hidden="true"><div class="book-illustration"><div class="book">Aa</div><span class="spark one">✦</span><span class="spark two">✳</span></div></div>
+        </section>
+
+        <section class="book-facts" aria-label="Book ke baare mein">
+          <span>19 adhyaay</span><span>Niyam aur examples</span><span>Apni raftaar se padhein</span>
+        </section>
+
+        <section aria-labelledby="lessons-title">
+          <div class="section-heading"><div><h2 id="lessons-title">Vishay suchi</h2><p>Adhyaay kram se padhein ya kisi vishay ko khojein.</p></div><input class="search" id="lesson-search" type="search" placeholder="🔎  Adhyaay khojein" aria-label="Adhyaay khojein"></div>
+          <div class="lesson-grid" id="lesson-grid"></div>
+          <div class="empty-state" id="empty-state">Is naam ka koi lesson nahin mila. Doosra shabd aazmaiye.</div>
+        </section>
+        <section class="lesson-detail" id="lesson-detail" aria-live="polite"></section>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const lessons = [
+      {
+        id: "uchcharan", title: "Hindi dhwani aur uchcharan", subtitle: "Swar, vyanjan aur bolne ka tarika", duration: "5 min", level: "Buniyaad",
+        intro: "Hindi bolte waqt swar dhwaniyan (jaise a, aa, i) ko bina kisi doosri dhwani ke bola ja sakta hai. Vyanjan dhwaniyon (jaise k, kh, g) ko bolte waqt muh mein hawa ya jeebh ka ek khaas tareeka hota hai. Roman Hindi mein ek hi awaaz ko likhne ke tareeke alag ho sakte hain, isliye uchcharan par dhyaan dein.",
+        examples: [["Swar dhwani", "A aur aa bolkar dekhein: aa ko bolne mein awaaz thodi lambi hoti hai."], ["Vyanjan dhwani", "Ka aur kha mein doosri awaaz bolte waqt hawa ka zor zyada mehsoos hota hai."]]
+      },
+      {
+        id: "sangya", title: "Sangya", subtitle: "Vyakti, vastu, jagah aur bhaav ke naam", duration: "5 min", level: "Shuruaat",
+        intro: "Kisi vyakti, jagah, vastu, samooh ya bhaav ke naam ko sangya kehte hain. Vyaktivaachak sangya khaas naam (Ganga), jaativaachak aam naam (nadi), bhaavvaachak gun ya bhaav (mithaas), dravyavaachak padarth (sona), aur samoohvaachak samooh (jhund) batati hai.",
+        examples: [["Khaas aur aam naam", "Radha ek vyaktivaachak sangya hai; ladki jaativaachak sangya hai."], ["Bhaav aur samooh", "Imaandari bhaavvaachak sangya hai aur sena samoohvaachak sangya hai."]]
+      },
+      {
+        id: "sarvanam", title: "Sarvanam", subtitle: "Sangya ke badle aane wale shabd", duration: "5 min", level: "Shuruaat",
+        intro: "Sangya ko baar-baar dohraane se bachne ke liye uski jagah sarvanam aata hai. Pramukh bhed: purushvaachak (main, tum, ve), nishchayvaachak (yah, vah), anishchayvaachak (koi, kuchh), prashnvaachak (kaun, kya), sambandhvaachak (jo, so) aur nijvaachak (svayam, apna).",
+        examples: [["Purushvaachak", "Seema aayi. Vah baithi. Doosre vaakya mein vah, Seema ke badle aaya."], ["Prashn aur anishchay", "Kaun aaya? mein kaun prashnvaachak hai; koi aaya. mein koi anishchayvaachak hai."]]
+      },
+      {
+        id: "visheshan", title: "Visheshan", subtitle: "Sangya ya sarvanam ki visheshta", duration: "5 min", level: "Shuruaat",
+        intro: "Jo shabd sangya ya sarvanam ka gun, sankhya, maatra ya sanket bataye, vah visheshan hai. Gunvaachak (meetha), sankhyaavaachak (teen), parimaanvaachak (thoda) aur saarvanaamik (yah kitaab) iske mukhya bhed hain.",
+        examples: [["Gun aur sankhya", "Meetha aam mein meetha gunvaachak; teen aam mein teen sankhyaavaachak visheshan hai."], ["Maatra", "Thoda paani mein thoda, naapi na ja sakne wali maatra batata hai."]]
+      },
+      {
+        id: "kriya", title: "Kriya aur kaal", subtitle: "Kaam, sthiti, samay aur kriya ke bhed", duration: "7 min", level: "Madhyam",
+        intro: "Kriya kaam ya sthiti batati hai. Sakarmak kriya ko karm chahiye (Reema patr likhti hai); akarmak kriya ko karm nahin chahiye (Baccha sota hai). Kaal batata hai kaam kab hua: vartamaan, bhoot ya bhavishya. Sahayak kriya mukhya kriya ke kaal ya paksh ko spasht karti hai.",
+        examples: [["Kaal", "Vah padhta hai (vartamaan), vah padha (bhoot), vah padhega (bhavishya)."], ["Sakarmak aur akarmak", "Mohan paani peeta hai mein paani karm hai; panchhi udta hai mein karm nahin hai."]]
+      },
+      {
+        id: "ling-vachan", title: "Ling aur vachan", subtitle: "Pulling, striling, ekvachan aur bahuvachan", duration: "6 min", level: "Shuruaat",
+        intro: "Ling ke aam roop pulling aur striling hain; vachan ke roop ekvachan aur bahuvachan. Inke anusaar visheshan aur kriya ka roop aksar badalta hai. Nirjeev vastuon ka ling bhi Hindi mein vyakaranik hota hai aur kai baar roop se seekhna padta hai.",
+        examples: [["Ling ka mel", "Accha ladka, acchi ladki — visheshan sangya ke ling ke saath badla."], ["Vachan ka mel", "Ladka khelta hai; ladke khelte hain — bahuvachan ke saath kriya badli."]]
+      },
+      {
+        id: "purush", title: "Purush aur sambodhan", subtitle: "Bolne wala, sunne wala aur jiske baare mein baat", duration: "4 min", level: "Madhyam",
+        intro: "Sarvanam aur kriya ke roop se vaakya ka purush pehchana jaata hai: uttam purush (bolne wala: main, hum), madhyam purush (sunne wala: tum, aap) aur any purush (jiske baare mein baat: yah, ve). Sambodhan mein kisi ko seedhe pukara jaata hai.",
+        examples: [["Teen purush", "Main jaata hoon (uttam), tum jaate ho (madhyam), vah jaata hai (any)."], ["Sambodhan", "He mitra! Idhar aao. ‘Mitra’ ko seedhe pukara gaya hai."]]
+      },
+      {
+        id: "karak", title: "Karak aur vibhakti", subtitle: "Sangya ka vaakya mein doosre shabdon se rishta", duration: "7 min", level: "Madhyam",
+        intro: "Karak sangya ya sarvanam ka kriya aur vaakya ke anya shabdon se sambandh batata hai. Paramparik roop se karta (ne), karm (ko), karan (se), sampradaan (ke liye/ko), apaadaan (se alag hona), sambandh (ka/ki/ke), adhikaran (mein/par) aur sambodhan (he/are) padhe jaate hain. Vibhakti-chihn in rishton ko dikhate hain.",
+        examples: [["Karta aur karm", "Ram ne phal khaya: Ram karta, phal karm hai."], ["Karan aur adhikaran", "Kalam se likha (karan); mez par rakha (adhikaran)."]]
+      },
+      {
+        id: "avyay", title: "Avyay aur uske bhed", subtitle: "Na badalne wale shabd", duration: "6 min", level: "Madhyam",
+        intro: "Jo shabd ling, vachan ya purush ke badalne par apna roop nahin badalte, ve avyay hain. Kriya-visheshan (dheere), sambandh-bodhak (ke paas), samuchchay-bodhak (aur, lekin), vismayadibodhak (wah!) aur nipaat (hi, bhi) aam bhed hain.",
+        examples: [["Kriya-visheshan", "Vah dheere chalta hai — dheere, chalne ka tareeka batata hai."], ["Yojak aur nipaat", "Ram aur Shyam aaye; main bhi aaunga — aur shabdon ko jodta hai, bhi zor deta hai."]]
+      },
+      {
+        id: "vachya", title: "Vachya", subtitle: "Karta, karm ya bhaav par zor", duration: "5 min", level: "Madhyam",
+        intro: "Vachya se pata chalta hai ki vaakya mein pramukh zor karta, karm ya kriya ke bhaav par hai. Kartari-vaachya mein karta pradhan (Mohan patr likhta hai); karmavaachya mein karm pradhan (Patr Mohan dvaara likha jaata hai); bhaavvaachya mein kriya ya asamarthata ka bhaav pradhan (Mujhse chala nahin jaata).",
+        examples: [["Kartari se karm", "Reena khaana banaati hai → Khaana Reena dvaara banaaya jaata hai."], ["Bhaavvaachya", "Bacche se dauda nahin jaata — asamarthata ka bhaav pradhan hai."]]
+      },
+      {
+        id: "sandhi", title: "Sandhi", subtitle: "Varnon ke mel se hone wala badlav", duration: "6 min", level: "Madhyam",
+        intro: "Do dhwaniyon ke paas aane par uchcharan ya shabd ke roop mein jo badlav hota hai use sandhi kehte hain. Swar sandhi (do swaron ka mel), vyanjan sandhi (vyanjan ka badlav) aur visarg sandhi (visarg dhwani ka badlav) mukhya prakaar hain. Sandhi-vichchhed mein bane shabd ko uske mool hisson mein baantte hain.",
+        examples: [["Swar sandhi", "Vidya + aalay = vidyaalay — milte hue swaron se shabd ka uchcharan badalta hai."], ["Sandhi-vichchhed", "Vidyaalay = vidya + aalay. Har jude hue shabd mein sandhi nahin hoti; niyam dekhna zaroori hai."]]
+      },
+      {
+        id: "samas", title: "Samas", subtitle: "Do ya adhik shabdon ka sankshipt mel", duration: "7 min", level: "Madhyam",
+        intro: "Do ya adhik padon ko mila kar chhota shabd banana samas hai; un padon ka vistaar vigrah kehlaata hai. Pramukh bhed: avyayibhaav, tatpurush, karmadhaaraya, dvigu, dvandva aur bahuvrihi. Samas ka bhed vigrah aur arth se pehchanein.",
+        examples: [["Dvandva", "Mata-pita = mata aur pita — dono pad pradhan."], ["Tatpurush aur bahuvrihi", "Rajputra = raja ka putra (tatpurush); dashanan = das mukh hain jiske (bahuvrihi)."]]
+      },
+      {
+        id: "upsarg-pratyay", title: "Upsarg aur pratyay", subtitle: "Shabd ke aage ya peeche judne wale ansh", duration: "5 min", level: "Madhyam",
+        intro: "Mool shabd ke pehle judkar arth badalne wala ansh upsarg hai; baad mein judkar naya shabd ya roop banane wala ansh pratyay hai. Inse shabd-nirmaan aur shabd ke arth ko samajhna aasaan hota hai.",
+        examples: [["Upsarg", "Su + gandh = sugandh; a + satya = asatya. Su aur a pehle judte hain."], ["Pratyay", "Mitra + ta = mitrata; sundar + ta = sundarta. Ta baad mein judkar bhaavvaachak shabd banaata hai."]]
+      },
+      {
+        id: "shabd-utpatti", title: "Shabd ke srot aur rachna", subtitle: "Tatsam, tadbhav, deshaj, videshi aur sanyukt shabd", duration: "6 min", level: "Madhyam",
+        intro: "Shabd ke srot ke aadhaar par tatsam (Sanskrit se bina badlav), tadbhav (Sanskrit se badla roop), deshaj (sthaniya boliyon se) aur videshi shabd pehchane jaate hain. Rachna ke aadhaar par rudh (jin ke tukdon se arth na nikle), yaugik (arthpoorn tukdon se bane) aur yogarudh shabd hote hain.",
+        examples: [["Tatsam aur tadbhav", "Agni tatsam hai; aag uska tadbhav roop hai."], ["Yaugik aur yogarudh", "Vidyaalay = vidya + aalay (yaugik); pankaj ka shaabdik arth kichad mein janma hai, par yeh kamal ke liye rudh hai."]]
+      },
+      {
+        id: "vakya-racna", title: "Vaakya ke ang aur rachna", subtitle: "Uddeshya, vidhey aur pad-kram", duration: "6 min", level: "Madhyam",
+        intro: "Poora arth dene wale shabdon ke samooh ko vaakya kehte hain. Uddeshya vah hai jiske baare mein kaha jaaye; vidhey uske baare mein kahi gayi baat. Hindi mein aam pad-kram karta-karm-kriya hota hai, par zor ya shaili ke liye kram badal sakta hai.",
+        examples: [["Uddeshya aur vidhey", "‘Meena gaana gaati hai’ mein Meena uddeshya hai; gaana gaati hai vidhey."], ["Pad-kram", "‘Aman kitaab padhta hai’ mein karta Aman, karm kitaab, kriya padhta hai."]]
+      },
+      {
+        id: "vakya-bhed", title: "Vaakya ke bhed", subtitle: "Arth aur rachna ke anusaar vaakya", duration: "6 min", level: "Madhyam",
+        intro: "Arth ke anusaar vaakya vidhaanvaachak (kathan), prashnvaachak, aagyaarthak, ichchhaarthak, vismayvaachak ya nishedhvaachak ho sakte hain. Rachna ke anusaar saral (ek mukhya upvaakya), sanyukt (samaan darje ke upvaakya) aur mishra (mukhya aur aashrit upvaakya) hote hain.",
+        examples: [["Arth ke anusaar", "Tum kahaan ja rahe ho? prashnvaachak; Kripya baithiye. aagyaarthak ya vinaypoorn nivedan hai."], ["Rachna ke anusaar", "Baarish hui aur hum ghar laute — do svatantra bhaag wala sanyukt vaakya."]]
+      },
+      {
+        id: "viram-chihn", title: "Viram-chihn", subtitle: "Likhe hue vaakyon ko saaf aur arthpoorn banaayein", duration: "4 min", level: "Shuruaat",
+        intro: "Roman Hindi mein likhte waqt full stop (.), comma (,), question mark (?), exclamation mark (!), quotation marks (“ ”) aur hyphen (-) jaise viram-chihn vaakya ko saaf banaate hain. Viram ka sahi istemaal arth aur bhaav samajhne mein madad karta hai.",
+        examples: [["Prashn aur kathan", "Tum kab aaoge? ek prashn hai; main kal aaunga. ek kathan hai."], ["Uddharan", "Usne kaha, “Main taiyaar hoon.” Seedhe kahe gaye shabd quotation marks mein hain."]]
+      },
+      {
+        id: "vaakya-shuddhi", title: "Vaakya shuddhi", subtitle: "Ling, vachan aur kriya ka sahi mel", duration: "5 min", level: "Abhyaas",
+        intro: "Saaf aur sahi Hindi vaakya likhne ke liye karta-kriya, ling-vachan aur shabd-kram ka mel jaanchein. Roman Hindi mein vartani likhne ke tareeke alag ho sakte hain; is lesson mein dhyaan vyakaran aur arth ki spashtata par hai, lipi par nahin.",
+        examples: [["Karta-kriya ka mel", "‘Bacche school jaata hai’ mein mel galat hai; ‘Bacche school jaate hain’ mein bahuvachan ka mel sahi hai."], ["Ling ka mel", "‘Meena khush hai’ ek sahi vaakya hai; ‘khush’ yahaan Meena ki sthiti batata hai."]]
+      },
+      {
+        id: "shabd-bhandaar", title: "Paryaay, vilom aur anekaarthi", subtitle: "Shabd-bhandaar aur sahi shabd-chayan", duration: "5 min", level: "Abhyaas",
+        intro: "Paryaayvaachi shabdon ke arth milte-julte hote hain, par har sandarbh mein ve hamesha badle nahin ja sakte. Vilom vipreet arth deta hai. Anekaarthi shabd ke ek se adhik arth hote hain; sahi arth vaakya se pata chalta hai.",
+        examples: [["Paryaay aur vilom", "Jal aur paani paryaay hain; din ka aam vilom raat hai."], ["Anekaarthi", "‘Kal’ ka arth beeta hua din bhi ho sakta hai aur aane wala din bhi: arth vaakya se samajh aata hai."]]
+      }
+    ];
+
+    const grid = document.getElementById("lesson-grid");
+    const detail = document.getElementById("lesson-detail");
+    let activeLessonId = null;
+
+    function renderLessons() {
+      const query = document.getElementById("lesson-search").value.trim().toLowerCase();
+      const visible = lessons.filter(lesson => {
+        const searchableText = [
+          lesson.title, lesson.subtitle, lesson.level, lesson.intro,
+          lesson.examples.map(example => example.join(" ")).join(" ")
+        ].join(" ").toLowerCase();
+        return searchableText.includes(query);
+      });
+
+      grid.innerHTML = "";
+      visible.forEach(lesson => {
+        const chapterNumber = String(lessons.indexOf(lesson) + 1).padStart(2, "0");
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = "lesson-card" + (activeLessonId === lesson.id ? " selected" : "");
+        card.setAttribute("aria-label", "Adhyaay " + chapterNumber + ": " + lesson.title + " padhein");
+        card.innerHTML =
+          '<div class="lesson-top"><span class="lesson-number">Adhyaay ' + chapterNumber + '</span></div>' +
+          '<h3>' + lesson.title + '</h3><p>' + lesson.subtitle + '</p>';
+        card.addEventListener("click", () => openLesson(lesson.id));
+        grid.appendChild(card);
+      });
+      const emptyState = document.getElementById("empty-state");
+      emptyState.textContent = "Is naam ka koi adhyaay nahin mila. Doosra vishay khojein.";
+      emptyState.style.display = visible.length ? "none" : "block";
+    }
+
+    function openLesson(id) {
+      const lesson = lessons.find(item => item.id === id);
+      if (!lesson) return;
+      activeLessonId = id;
+      const chapterIndex = lessons.indexOf(lesson);
+      const chapterNumber = String(chapterIndex + 1).padStart(2, "0");
+      const previous = lessons[chapterIndex - 1];
+      const next = lessons[chapterIndex + 1];
+      renderLessons();
+      detail.classList.add("visible");
+      detail.innerHTML =
+        '<div class="reader-toolbar"><button class="contents-link" type="button">↑ Vishay suchi</button><span>Adhyaay ' + chapterNumber + ' / ' + lessons.length + '</span></div>' +
+        '<header class="detail-header"><div class="detail-tag">Adhyaay ' + chapterNumber + '</div><h2>' + lesson.title + '</h2><p>' + lesson.subtitle + '</p></header>' +
+        '<article class="detail-body"><p>' + lesson.intro + '</p>' +
+        lesson.examples.map(example => '<div class="example-box"><strong>' + example[0] + '</strong><p>' + example[1] + '</p></div>').join("") +
+        '</article><nav class="chapter-navigation" aria-label="Adhyaay navigation">' +
+        '<button class="chapter-button" type="button" data-chapter="' + (previous ? previous.id : "") + '"' + (previous ? "" : " disabled") + '>← ' + (previous ? previous.title : "Pehla adhyaay") + '</button>' +
+        '<button class="chapter-button" type="button" data-chapter="' + (next ? next.id : "") + '"' + (next ? "" : " disabled") + '>' + (next ? next.title : "Aakhri adhyaay") + ' →</button></nav>';
+
+      detail.querySelector(".contents-link").addEventListener("click", () => {
+        document.getElementById("lessons-title").scrollIntoView({ behavior: "smooth", block: "center" });
+      });
+      detail.querySelectorAll("[data-chapter]").forEach(button => {
+        if (button.disabled) return;
+        button.addEventListener("click", () => openLesson(button.dataset.chapter));
+      });
+      detail.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    document.getElementById("contents-nav").addEventListener("click", () => {
+      document.getElementById("lessons-title").scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+    document.getElementById("lesson-search").addEventListener("input", renderLessons);
+    document.getElementById("hero-button").addEventListener("click", () => openLesson(lessons[0].id));
+    document.getElementById("focus-button").addEventListener("click", () => {
+      document.getElementById("lesson-search").focus();
+      document.getElementById("lessons-title").scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+
+    renderLessons();
+  </script>
+</body>
+</html>
